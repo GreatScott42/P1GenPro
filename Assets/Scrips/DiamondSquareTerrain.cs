@@ -8,6 +8,9 @@ public class DiamondSquareTerrain : MonoBehaviour
     public float heightScale = 20f;
     public float roughness = 0.5f;
 
+    public GameObject arbol;
+    int contador=0;
+
     private float[,] heightMap;
 
     void Start()
@@ -58,6 +61,14 @@ public class DiamondSquareTerrain : MonoBehaviour
 
                     float avg = sum / count;
                     map[x, y] = avg + Random.Range(-scale, scale);
+                    //contador++;
+                    //Debug.Log(contador);
+                    if (Random.Range(0,500)==6)
+                    {
+                        //Instantiate(arbol,new Vector3(Random.Range(0, size * 1.5f), , Random.Range(0, size*1.5f)),Quaternion.identity);
+                        
+
+                    }
                 }
             }
 
@@ -82,6 +93,15 @@ public class DiamondSquareTerrain : MonoBehaviour
             for (int y = 0; y < height; y++)
             {
                 heights[x, y] = Mathf.InverseLerp(-heightScale, heightScale, heightMap[x, y]);
+                //Instantiate(arbol);
+                if (Random.Range(0,1000)==6)
+                {
+                    // Instantiate(arbol,new Vector3(width,10f,height),Quaternion.identity);
+                    Vector3 pos = new Vector3(x, heightMap[x, y] * heightScale, y);
+                    Instantiate(arbol, pos, Quaternion.identity);
+                }
+                //contador++;
+                //Debug.Log(contador);
             }
         }
 
